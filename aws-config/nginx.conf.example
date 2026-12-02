@@ -1,0 +1,60 @@
+server {
+    listen 80;
+    server_name _;
+
+    root /var/www/fullstack;
+    index index.html;
+
+    # Task 1 frontend
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    # Task 1 and Task 2 APIs
+    location /api/ {
+        proxy_pass http://172.31.12.252:5000;
+
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    # CloudKart frontend redirect
+    location = /cloudkart {
+        return 301 /cloudkart/;
+    }
+
+    # CloudKart React frontend
+    location /cloudkart/ {
+        try_files $uri $uri/ /cloudkart/index.html;
+    }
+
+    # Restrict demo checkout
+    location = /cloudkart/api/orders {
+    allow 127.0.0.1;
+    allow 146.196.36.238/32;
+    deny all;
+
+        proxy_pass http://172.31.12.252:5001/api/orders;
+
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    # CloudKart backend APIs
+    location /cloudkart/api/ {
+        limit_except GET {
+            deny all;
+        }
+
+        proxy_pass http://172.31.12.252:5001/api/;
+
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}

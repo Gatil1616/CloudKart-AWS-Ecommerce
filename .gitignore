@@ -1,20 +1,14 @@
-
-# Node.js dependencies
 node_modules/
-
-# Environment variables
+dist/
+build/
 .env
 .env.*
 !.env.example
-
-# Build files
-dist/
-build/
-
-# Logs
-npm-debug.log*
+*.pem
+*.key
 *.log
-
-# Operating system files
+.aws/
+__pycache__/
+*.pyc
 .DS_Store
 Thumbs.db

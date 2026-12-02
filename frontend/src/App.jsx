@@ -10,7 +10,7 @@ function App() {
     // Fetch data when the application loads
     useEffect(() => {
 
-        fetch("http://localhost:5000/api/message")
+        fetch("/api/message")
 
             .then(response => response.json())
 

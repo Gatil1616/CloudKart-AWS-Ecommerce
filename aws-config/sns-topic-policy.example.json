@@ -1,0 +1,40 @@
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "OwnerAccess",
+            "Effect": "Allow",
+            "Principal": {
+                "AWS": "arn:aws:iam::YOUR_ACCOUNT_ID:root"
+            },
+            "Action": [
+                "sns:Publish",
+                "sns:Subscribe",
+                "sns:GetTopicAttributes",
+                "sns:SetTopicAttributes",
+                "sns:DeleteTopic",
+                "sns:AddPermission",
+                "sns:RemovePermission",
+                "sns:ListSubscriptionsByTopic"
+            ],
+            "Resource": "arn:aws:sns:YOUR_REGION:YOUR_ACCOUNT_ID:YOUR_ORIGINAL_TOPIC"
+        },
+        {
+            "Sid": "AllowS3Publish",
+            "Effect": "Allow",
+            "Principal": {
+                "Service": "s3.amazonaws.com"
+            },
+            "Action": "sns:Publish",
+            "Resource": "arn:aws:sns:YOUR_REGION:YOUR_ACCOUNT_ID:YOUR_ORIGINAL_TOPIC",
+            "Condition": {
+                "StringEquals": {
+                    "aws:SourceAccount": "YOUR_ACCOUNT_ID"
+                },
+                "ArnEquals": {
+                    "aws:SourceArn": "arn:aws:s3:::YOUR_BUCKET_NAME"
+                }
+            }
+        }
+    ]
+}
