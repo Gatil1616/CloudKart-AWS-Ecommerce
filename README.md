@@ -1,4 +1,3 @@
-
 <div align="center">
 
 # 🛒 CloudKart
@@ -6,7 +5,7 @@
 
 **Three-Tier Architecture | Full-Stack Development | Serverless Automation**
 
-A cloud-based e-commerce application deployed on Amazon Web Services, integrating scalable infrastructure, relational databases, object storage and automated order notifications.
+A cloud-based e-commerce application deployed on Amazon Web Services, integrating cloud infrastructure, relational databases, private object storage and automated order notifications.
 
 ![AWS](https://img.shields.io/badge/AWS-Cloud-FF9900?style=for-the-badge&logo=amazonwebservices&logoColor=white)
 ![React](https://img.shields.io/badge/React-Frontend-61DAFB?style=for-the-badge&logo=react&logoColor=black)
@@ -21,10 +20,11 @@ A cloud-based e-commerce application deployed on Amazon Web Services, integratin
 ![GitHub last commit](https://img.shields.io/github/last-commit/Gatil1616/CloudKart-AWS-Ecommerce?style=flat-square)
 
 [Overview](#-project-overview) •
+[Demo](#-project-demonstration) •
+[Screenshots](#-project-screenshots) •
 [Architecture](#-system-architecture) •
 [Features](#-key-features) •
 [Tech Stack](#-technology-stack) •
-[Demo](#-project-demonstration) •
 [Deployment](#-deployment-guide)
 
 </div>
@@ -33,23 +33,139 @@ A cloud-based e-commerce application deployed on Amazon Web Services, integratin
 
 ## 📌 Project Overview
 
-CloudKart is a cloud-native e-commerce demonstration platform developed as part of my hands-on HCLTech Cloud Data Engineer training preparation.
+CloudKart is a cloud-native e-commerce demonstration platform developed during my hands-on preparation for the HCLTech Cloud Data Engineer training program.
 
 The project demonstrates the deployment and integration of a complete three-tier application on AWS, combining frontend development, backend APIs, relational database management, secure cloud storage and event-driven serverless automation.
 
 The application allows users to browse electronic products, search and filter categories, manage shopping carts and complete simulated orders.
 
-Each successful order is recorded in MySQL, updates product inventory, generates a JSON receipt in Amazon S3 and automatically triggers a formatted email notification through AWS Lambda and Amazon SNS.
+Each successful order is recorded in MySQL, updates product inventory and generates a JSON receipt in Amazon S3. Successful receipt creation triggers a formatted email notification through AWS Lambda and Amazon SNS.
+
+### Project Highlights
+
+| Component | Implementation |
+|---|---|
+| Cloud Infrastructure | 3 dedicated EC2 instances |
+| Architecture | Three-tier architecture |
+| Database | 4 interconnected relational tables |
+| Product Catalogue | 10 demonstration electronics products |
+| Cloud Storage | Private Amazon S3 bucket |
+| Notifications | 2 Amazon SNS topics |
+| Automation | Python-based AWS Lambda function |
+| Deployment | Ubuntu, Nginx and systemd |
+| AWS Region | Asia Pacific (Sydney) |
 
 ### Project Objectives
 
 - Deploy a functional three-tier architecture on AWS.
-- Establish secure communication between application layers.
+- Establish restricted communication between application layers.
 - Integrate private Amazon S3 storage with EC2 using IAM roles.
 - Implement RESTful APIs and relational database operations.
 - Automate order confirmation emails using event-driven architecture.
-- Apply cloud security and least-privilege access principles.
+- Apply foundational cloud security and least-privilege access principles.
 - Gain practical experience in Linux administration and cloud deployment.
+
+---
+
+## 🎬 Project Demonstration
+
+<div align="center">
+
+### CloudKart — End-to-End AWS E-Commerce Demonstration
+
+[![CloudKart Demo](screenshots/03-cloudkart-homepage.png)](demo/CloudKart_Final_Demo.mp4)
+
+[![Watch Demo](https://img.shields.io/badge/▶_Watch-Project_Demonstration-FF0000?style=for-the-badge)](demo/CloudKart_Final_Demo.mp4)
+
+**MP4 | 28 Seconds | Full HD Screen Recording**
+
+The demonstration showcases the CloudKart shopping experience, product selection, cart management, simulated checkout and automated order confirmation email.
+
+[View Demonstration Folder](demo/)
+
+</div>
+
+> The application was deployed and manually tested on AWS. EC2 instances may be stopped when not in use to minimize cloud costs.
+
+---
+
+## 📸 Project Screenshots
+
+<div align="center">
+
+<table>
+<tr>
+<td width="50%" align="center">
+<b>01. AWS EC2 Infrastructure</b>
+<br><br>
+<img src="screenshots/01-ec2-instances.png" width="100%" alt="AWS EC2 Infrastructure">
+<br>
+<sub>Three dedicated EC2 instances</sub>
+</td>
+<td width="50%" align="center">
+<b>02. Three-Tier Application</b>
+<br><br>
+<img src="screenshots/02-three-tier-application.png" width="100%" alt="Three Tier Application">
+<br>
+<sub>React and Node.js integration</sub>
+</td>
+</tr>
+
+<tr>
+<td width="50%" align="center">
+<b>03. CloudKart Homepage</b>
+<br><br>
+<img src="screenshots/03-cloudkart-homepage.png" width="100%" alt="CloudKart Homepage">
+<br>
+<sub>Responsive electronics shopping platform</sub>
+</td>
+<td width="50%" align="center">
+<b>04. Shopping Cart</b>
+<br><br>
+<img src="screenshots/04-shopping-cart.png" width="100%" alt="Shopping Cart">
+<br>
+<sub>Product quantities and calculated totals</sub>
+</td>
+</tr>
+
+<tr>
+<td width="50%" align="center">
+<b>05. Order Confirmation</b>
+<br><br>
+<img src="screenshots/05-order-confirmation.png" width="100%" alt="Order Confirmation">
+<br>
+<sub>Successful simulated checkout</sub>
+</td>
+<td width="50%" align="center">
+<b>06. MySQL Order Records</b>
+<br><br>
+<img src="screenshots/06-mysql-order-records.png" width="100%" alt="MySQL Order Records">
+<br>
+<sub>Relational database persistence</sub>
+</td>
+</tr>
+
+<tr>
+<td width="50%" align="center">
+<b>07. Amazon S3 Order Receipt</b>
+<br><br>
+<img src="screenshots/07-s3-order-receipt.png" width="100%" alt="Amazon S3 Order Receipt">
+<br>
+<sub>Automatically generated JSON receipt</sub>
+</td>
+<td width="50%" align="center">
+<b>08. Automated Order Email</b>
+<br><br>
+<img src="screenshots/08-automated-email.png" width="100%" alt="Automated Order Email">
+<br>
+<sub>AWS Lambda and SNS notification</sub>
+</td>
+</tr>
+</table>
+
+[View All Screenshots](screenshots/)
+
+</div>
 
 ---
 
@@ -110,10 +226,12 @@ flowchart TD
 | Application | Node.js, Express.js | Business logic and REST APIs |
 | Database | MySQL | Products, customers, orders and inventory |
 | Storage | Amazon S3 | Product images and JSON order receipts |
-| Automation | AWS Lambda, Python | Order receipt processing and email formatting |
+| Automation | AWS Lambda, Python | Receipt processing and email formatting |
 | Messaging | Amazon SNS | Event delivery and email notifications |
 | Security | IAM, Security Groups | Resource permissions and network access |
 | Monitoring | Amazon CloudWatch | Lambda execution logs |
+
+For additional architecture documentation, see [AWS Architecture](architecture/AWS-Architecture.md).
 
 ---
 
@@ -134,7 +252,7 @@ flowchart TD
 
 - Three dedicated Amazon EC2 instances.
 - Nginx-based reverse proxy.
-- Secure communication between application layers.
+- Security-group-restricted communication between application layers.
 - IAM role-based access to AWS resources.
 - Private Amazon S3 bucket integration.
 - Event-driven serverless automation.
@@ -181,11 +299,12 @@ flowchart TD
 
 ### Cloud Infrastructure
 
-![EC2](https://img.shields.io/badge/Amazon%20EC2-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white)
+![EC2](https://img.shields.io/badge/Amazon%20EC2-FF9900?style=for-the-badge)
 ![S3](https://img.shields.io/badge/Amazon%20S3-569A31?style=for-the-badge&logo=amazons3&logoColor=white)
 ![Lambda](https://img.shields.io/badge/AWS%20Lambda-FF9900?style=for-the-badge&logo=awslambda&logoColor=white)
 ![SNS](https://img.shields.io/badge/Amazon%20SNS-D63384?style=for-the-badge)
 ![IAM](https://img.shields.io/badge/AWS%20IAM-DD344C?style=for-the-badge)
+![VPC](https://img.shields.io/badge/Amazon%20VPC-8C4FFF?style=for-the-badge)
 ![CloudWatch](https://img.shields.io/badge/CloudWatch-FF4F8B?style=for-the-badge)
 
 ### Deployment and Development Tools
@@ -381,6 +500,11 @@ WHERE product_id = ?;
 
 The order, order items and inventory changes are committed together. Failed database transactions are rolled back.
 
+### Database Files
+
+- [Database Schema](database/schema.sql)
+- [Demonstration Product Data](database/seed.sql)
+
 ---
 
 ## 🔌 REST API Documentation
@@ -425,7 +549,7 @@ The order, order items and inventory changes are committed together. Failed data
 }
 ```
 
-### Sample Order Response
+### Illustrative Order Response
 
 ```json
 {
@@ -480,6 +604,39 @@ The S3 bucket already contains an event notification configuration for the origi
 Instead of introducing overlapping S3 notification rules, the existing SNS topic invokes the Lambda function through an additional subscription.
 
 This approach preserves the original notification workflow while introducing formatted CloudKart order confirmation emails.
+
+### End-to-End Data Flow
+
+```text
+Customer Checkout
+        |
+        v
+React Frontend
+        |
+        v
+Node.js REST API
+        |
+        v
+MySQL Transaction
+        |
+        v
+Order Persistence + Inventory Update
+        |
+        v
+Amazon S3 JSON Receipt
+        |
+        v
+Amazon SNS Event Notification
+        |
+        v
+AWS Lambda (Python)
+        |
+        v
+Amazon SNS Formatted Notification
+        |
+        v
+Order Confirmation Email
+```
 
 ---
 
@@ -581,10 +738,25 @@ Best regards,
 Team CloudKart
 
 Powered by AWS Cloud
+EC2 | S3 | Lambda | SNS | MySQL
+
+Educational project - No real payment.
 ========================================
 ```
 
 The notification is automatically delivered to the confirmed SNS email subscription.
+
+### Lambda Responsibilities
+
+- Receive S3 event information through SNS.
+- Filter events belonging to the `orders/` directory.
+- Retrieve the corresponding JSON order receipt.
+- Extract order details and product information.
+- Format the order confirmation message.
+- Publish the formatted notification to the dedicated SNS topic.
+- Record execution information in CloudWatch.
+
+[View Lambda Source Code](lambda/lambda_function.py)
 
 ---
 
@@ -603,6 +775,17 @@ The project incorporates several foundational cloud security practices:
 - Server-side validation of order quantities and product prices.
 - IP-restricted demonstration checkout.
 - No customer personal information included in S3 order receipts.
+- Git ignore rules for credentials, environment files and private keys.
+
+### AWS Configuration Templates
+
+| Configuration | File |
+|---|---|
+| EC2 S3 Access Policy | [View Policy](aws-config/ec2-s3-policy.example.json) |
+| Lambda Execution Policy | [View Policy](aws-config/lambda-policy.example.json) |
+| SNS Topic Policy | [View Policy](aws-config/sns-topic-policy.example.json) |
+| Nginx Configuration | [View Configuration](aws-config/nginx.conf.example) |
+| systemd Services | [View Services](aws-config/systemd/) |
 
 > AWS credentials, private keys, database passwords and environment-specific configuration values must never be committed to this repository.
 
@@ -610,26 +793,45 @@ The project incorporates several foundational cloud security practices:
 
 ## 📂 Repository Structure
 
-The planned portfolio repository structure is:
-
 ```text
 CloudKart-AWS-Ecommerce/
 │
-├── frontend/
-│   └── Original React application
+├── architecture/
+│   └── AWS-Architecture.md
+│
+├── aws-config/
+│   ├── ec2-s3-policy.example.json
+│   ├── lambda-policy.example.json
+│   ├── sns-topic-policy.example.json
+│   ├── nginx.conf.example
+│   └── systemd/
+│       ├── cloudkart-backend.service
+│       └── fullstack-backend.service
 │
 ├── backend/
-│   └── Original Node.js application
+│   ├── server.js
+│   ├── s3-test.js
+│   ├── package.json
+│   ├── package-lock.json
+│   └── .env.example
+│
+├── frontend/
+│   ├── src/
+│   ├── public/
+│   ├── package.json
+│   └── vite.config.js
 │
 ├── cloudkart/
 │   ├── frontend/
 │   │   ├── src/
 │   │   ├── package.json
+│   │   ├── package-lock.json
 │   │   └── vite.config.js
 │   │
 │   └── backend/
 │       ├── server.js
 │       ├── package.json
+│       ├── package-lock.json
 │       └── .env.example
 │
 ├── database/
@@ -637,93 +839,26 @@ CloudKart-AWS-Ecommerce/
 │   └── seed.sql
 │
 ├── lambda/
-│   └── lambda_function.py
+│   ├── lambda_function.py
+│   ├── requirements.txt
+│   └── .env.example
 │
-├── aws-config/
-│   ├── nginx.conf.example
-│   ├── iam-policy.example.json
-│   └── systemd/
-│
-├── architecture/
 ├── screenshots/
+│   ├── 01-ec2-instances.png
+│   ├── 02-three-tier-application.png
+│   ├── 03-cloudkart-homepage.png
+│   ├── 04-shopping-cart.png
+│   ├── 05-order-confirmation.png
+│   ├── 06-mysql-order-records.png
+│   ├── 07-s3-order-receipt.png
+│   └── 08-automated-email.png
+│
 ├── demo/
+│   └── CloudKart_Final_Demo.mp4
 │
 ├── .gitignore
 └── README.md
 ```
-
----
-
-## 🎬 Project Demonstration
-
-<div align="center">
-
-### CloudKart — End-to-End AWS Deployment
-
-The demonstration showcases the product catalogue, shopping cart, checkout, inventory management, S3 receipt generation and automated email notification workflow.
-
-**Demonstration video — Coming soon**
-
-</div>
-
-<!--
-Replace this section after uploading the demonstration video.
-
-[![Watch Project Demo](https://img.shields.io/badge/Watch-Project%20Demo-red?style=for-the-badge&logo=youtube)](YOUR_VIDEO_URL)
--->
-
----
-
-## 📸 Project Screenshots
-
-Screenshots will be added after the deployment assets have been reviewed and sanitized.
-
-| Screenshot | Description |
-|---|---|
-| CloudKart Homepage | Responsive product catalogue |
-| Shopping Cart | Product and quantity management |
-| Order Confirmation | Successful simulated checkout |
-| Amazon S3 | Generated JSON order receipt |
-| Email Notification | Formatted order confirmation |
-| EC2 Dashboard | Three-tier cloud infrastructure |
-| Lambda Function | Serverless automation configuration |
-| MySQL Database | Order and inventory records |
-
-<!--
-Uncomment after uploading the corresponding screenshots.
-
-### CloudKart Homepage
-
-![CloudKart Homepage](screenshots/homepage.png)
-
-### Shopping Cart
-
-![Shopping Cart](screenshots/cart.png)
-
-### Order Confirmation
-
-![Order Confirmation](screenshots/order-confirmation.png)
-
-### Amazon S3 Integration
-
-![Amazon S3](screenshots/s3-receipt.png)
-
-### Automated Email Notification
-
-![Email Notification](screenshots/email-notification.png)
-
-### EC2 Infrastructure
-
-![EC2 Infrastructure](screenshots/ec2-instances.png)
-
-### AWS Lambda
-
-![AWS Lambda](screenshots/lambda-trigger.png)
-
-### MySQL Database
-
-![MySQL Database](screenshots/mysql-database.png)
--->
 
 ---
 
@@ -759,18 +894,42 @@ sudo apt install mysql-server -y
 sudo systemctl enable --now mysql
 ```
 
-Import the database schema and demonstration product data after the SQL files are added.
+From the repository root on the database instance, create the CloudKart database:
+
+```bash
+sudo mysql -e "CREATE DATABASE IF NOT EXISTS cloudkart_db;"
+```
+
+Import the database schema and demonstration product data:
+
+```bash
+sudo mysql cloudkart_db < database/schema.sql
+sudo mysql cloudkart_db < database/seed.sql
+```
 
 Create a dedicated application database user and grant only the permissions required by the application.
 
+Configure MySQL to accept connections from the backend instance using private IP connectivity and appropriate security group rules.
+
+The original full-stack application uses a separate database named `fullstack_db`, which must be configured separately if deploying the original application.
+
 ### 3. Configure the Backend
+
+On the backend EC2 instance, navigate to the CloudKart backend directory:
 
 ```bash
 cd cloudkart/backend
-npm install
+npm ci
 ```
 
-Create a `.env` file using the following environment variables:
+Create the environment configuration:
+
+```bash
+cp .env.example .env
+nano .env
+```
+
+Configure the following environment variables:
 
 ```env
 PORT=5001
@@ -783,7 +942,15 @@ AWS_REGION=ap-southeast-2
 S3_BUCKET=YOUR_S3_BUCKET_NAME
 ```
 
-Configure the MySQL authentication requirements, including the trusted server public key if required by the backend configuration.
+Restrict access to the environment file:
+
+```bash
+chmod 600 .env
+```
+
+Configure the MySQL authentication requirements. For the trusted RSA public-key configuration, securely obtain the MySQL server's public key and save it as `mysql-public-key.pem` in the CloudKart backend directory.
+
+Do not copy the MySQL server's private key.
 
 Start the application:
 
@@ -791,19 +958,45 @@ Start the application:
 node server.js
 ```
 
-For persistent deployment, configure the backend as a systemd service.
+For persistent deployment, configure the backend using the provided systemd service template:
+
+[CloudKart Backend Service](aws-config/systemd/cloudkart-backend.service)
+
+Adjust the service paths to match your installation before enabling it.
+
+```bash
+sudo systemctl daemon-reload
+sudo systemctl enable --now cloudkart-backend
+sudo systemctl status cloudkart-backend
+```
 
 ### 4. Build the Frontend
 
+On the frontend EC2 instance, navigate to the repository root and run:
+
 ```bash
 cd cloudkart/frontend
-npm install
+npm ci
 npm run build
 ```
 
-Deploy the generated build files to the Nginx web directory.
+Deploy the generated build files:
 
-Configure Nginx to serve the React application and forward API requests to the backend instance.
+```bash
+sudo mkdir -p /var/www/fullstack/cloudkart
+
+sudo cp -r dist/. /var/www/fullstack/cloudkart/
+
+sudo chown -R www-data:www-data /var/www/fullstack/cloudkart
+```
+
+Configure Nginx using the provided template:
+
+[Nginx Configuration](aws-config/nginx.conf.example)
+
+Replace the backend private IP and authorized checkout IP placeholders with your own configuration values.
+
+Validate and reload Nginx:
 
 ```bash
 sudo nginx -t
@@ -812,17 +1005,37 @@ sudo systemctl reload nginx
 
 ### 5. Configure AWS Services
 
+#### Amazon S3
+
 - Create a private S3 bucket.
+- Enable block public access.
 - Attach an appropriate IAM role to the backend EC2 instance.
-- Upload product images.
+- Upload product images under the `products/` prefix.
+- Ensure image object keys match the database records.
+
+#### Amazon SNS
+
 - Create the original SNS notification topic.
-- Confirm the email subscription.
+- Create and confirm an email subscription.
+- Configure the topic policy to allow S3 event notifications.
 - Configure S3 object creation notifications.
-- Create the CloudKart notification SNS topic.
+- Create a separate CloudKart notification topic.
+- Confirm the formatted notification email subscription.
+
+#### AWS Lambda
+
 - Create the Lambda execution role.
+- Attach the required S3 read and SNS publish permissions.
 - Deploy the Python Lambda function.
-- Configure the `SNS_TOPIC_ARN` environment variable.
+- Configure the following environment variables:
+
+```env
+SNS_TOPIC_ARN=YOUR_CLOUDKART_SNS_TOPIC_ARN
+S3_BUCKET=YOUR_S3_BUCKET_NAME
+```
+
 - Subscribe Lambda to the original SNS topic.
+- Ensure the SNS topic has permission to invoke Lambda.
 - Test the complete order notification workflow.
 
 ### 6. Access the Application
@@ -831,9 +1044,21 @@ sudo systemctl reload nginx
 http://YOUR_FRONTEND_PUBLIC_IP/cloudkart/
 ```
 
-> The deployment is intended for demonstration purposes. EC2 instances may be stopped when not in use to minimize cloud costs. Public IP addresses may change after restarting instances.
+### 7. Validate the Deployment
 
-The deployment instructions are an architectural overview. Environment-specific configuration and source files will be added during repository preparation.
+```text
+http://YOUR_FRONTEND_PUBLIC_IP/cloudkart/api/health
+
+http://YOUR_FRONTEND_PUBLIC_IP/cloudkart/api/db-test
+
+http://YOUR_FRONTEND_PUBLIC_IP/cloudkart/api/products
+
+http://YOUR_FRONTEND_PUBLIC_IP/cloudkart/api/s3-test
+```
+
+> The deployment instructions provide an architectural setup guide. Environment-specific permissions, product images, configuration paths and authentication settings must be supplied for a new deployment.
+
+> EC2 instances may be stopped when not in use to minimize cloud costs. Public IP addresses may change after restarting instances.
 
 ---
 
@@ -841,21 +1066,21 @@ The deployment instructions are an architectural overview. Environment-specific 
 
 | Test Case | Result |
 |---|---|
-| Frontend deployment | Passed |
-| Backend API connectivity | Passed |
-| MySQL database connectivity | Passed |
-| Amazon S3 integration | Passed |
-| Product catalogue retrieval | Passed |
-| Product image retrieval | Passed |
-| Shopping cart functionality | Passed |
-| Simulated checkout | Passed |
-| Inventory update | Passed |
-| S3 order receipt generation | Passed |
-| Original SNS email notification | Passed |
-| Lambda manual execution | Passed |
-| Automated Lambda invocation | Passed |
-| Formatted order confirmation email | Passed |
-| End-to-end application workflow | Passed |
+| Frontend deployment | ✅ Passed |
+| Backend API connectivity | ✅ Passed |
+| MySQL database connectivity | ✅ Passed |
+| Amazon S3 integration | ✅ Passed |
+| Product catalogue retrieval | ✅ Passed |
+| Product image retrieval | ✅ Passed |
+| Shopping cart functionality | ✅ Passed |
+| Simulated checkout | ✅ Passed |
+| Inventory update | ✅ Passed |
+| S3 order receipt generation | ✅ Passed |
+| Original SNS email notification | ✅ Passed |
+| Lambda manual execution | ✅ Passed |
+| Automated Lambda invocation | ✅ Passed |
+| Formatted order confirmation email | ✅ Passed |
+| End-to-end application workflow | ✅ Passed |
 
 Testing was performed manually on the AWS demonstration deployment.
 
@@ -874,6 +1099,7 @@ Testing was performed manually on the AWS demonstration deployment.
 | Inventory consistency | Implemented SQL transactions and row-level locking |
 | Overlapping S3 event notifications | Reused the existing SNS topic as the Lambda trigger |
 | Raw JSON email notifications | Developed a Python-based Lambda receipt formatter |
+| Repository security | Used environment templates and Git ignore rules |
 
 ---
 
@@ -881,37 +1107,51 @@ Testing was performed manually on the AWS demonstration deployment.
 
 This project provided practical experience in:
 
+### Cloud Computing
+
 - AWS infrastructure deployment.
-- Cloud application architecture.
-- Linux server administration.
-- Network security and access management.
-- REST API development.
+- Three-tier cloud application architecture.
+- Amazon EC2 instance management.
+- Amazon VPC and security groups.
+- IAM permission management.
+- Cloud resource management and cost awareness.
+
+### Data Engineering
+
 - Relational database design.
 - SQL transactions and inventory management.
-- AWS SDK integration.
-- Event-driven cloud architecture.
-- Serverless computing.
-- IAM permission management.
+- Structured JSON data generation.
+- Cloud object storage integration.
+- Event-driven data processing.
+- Serverless automation using Python.
+
+### Software Engineering and DevOps
+
+- REST API development.
+- Full-stack application deployment.
+- Linux server administration.
+- Nginx reverse proxy configuration.
+- Persistent services using systemd.
+- Git and GitHub version control.
 - Application debugging and troubleshooting.
-- Cloud resource management and cost awareness.
 
 ---
 
 ## 🔮 Future Enhancements
 
-- HTTPS using SSL/TLS certificates.
-- Private application and database subnets.
-- Application Load Balancer integration.
-- Amazon RDS database migration.
-- Amazon CloudFront integration.
-- Customer authentication and authorization.
-- Amazon SES for HTML and customer-specific emails.
-- Automated testing and CI/CD pipelines.
-- Infrastructure as Code using Terraform.
-- CloudWatch dashboards and alarms.
-- Idempotent order processing and notification deduplication.
-- Retry mechanisms for failed receipt uploads.
-- Containerized deployment using Docker.
+- [ ] HTTPS using SSL/TLS certificates.
+- [ ] Private application and database subnets.
+- [ ] Application Load Balancer integration.
+- [ ] Amazon RDS database migration.
+- [ ] Amazon CloudFront integration.
+- [ ] Customer authentication and authorization.
+- [ ] Amazon SES for HTML and customer-specific emails.
+- [ ] Automated testing and CI/CD pipelines.
+- [ ] Infrastructure as Code using Terraform.
+- [ ] CloudWatch dashboards and alarms.
+- [ ] Idempotent order processing and notification deduplication.
+- [ ] Retry mechanisms for failed receipt uploads.
+- [ ] Containerized deployment using Docker.
 
 ---
 
@@ -923,7 +1163,9 @@ CloudKart is an educational cloud engineering project.
 - Checkout does not process real payments.
 - Emails are delivered to confirmed SNS subscriptions rather than individual customers.
 - SNS and S3 event delivery may produce duplicate notifications.
+- A database order may remain committed even if the subsequent S3 receipt upload fails.
 - The application does not currently implement customer authentication or production-grade HTTPS.
+- The project does not implement production-grade high availability or automatic scaling.
 - The project is not intended for commercial production use.
 
 Product names and trademarks belong to their respective owners.
@@ -938,7 +1180,9 @@ Product names and trademarks belong to their respective owners.
 
 **B.Tech Computer Science and Engineering**
 
-Cloud Computing | Data Analytics | SQL | Python | AWS
+**Expected Graduation: 2027**
+
+Cloud Computing | Data Analytics | Data Engineering | SQL | Python | AWS
 
 [![GitHub](https://img.shields.io/badge/GitHub-Gatil1616-181717?style=for-the-badge&logo=github)](https://github.com/Gatil1616)
 
@@ -959,9 +1203,12 @@ Special thanks to the trainers and mentors who provided guidance throughout the 
 - [AWS Lambda](https://docs.aws.amazon.com/lambda/)
 - [Amazon SNS](https://docs.aws.amazon.com/sns/)
 - [AWS IAM](https://docs.aws.amazon.com/iam/)
+- [Amazon VPC](https://docs.aws.amazon.com/vpc/)
+- [Amazon CloudWatch](https://docs.aws.amazon.com/cloudwatch/)
 - [React](https://react.dev/)
 - [Node.js](https://nodejs.org/)
 - [MySQL](https://dev.mysql.com/doc/)
+- [Nginx](https://nginx.org/en/docs/)
 
 ---
 
