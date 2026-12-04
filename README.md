@@ -35,11 +35,11 @@ A cloud-based e-commerce application deployed on Amazon Web Services, integratin
 
 CloudKart is a cloud-native e-commerce demonstration platform developed during my hands-on preparation for the HCLTech Cloud Data Engineer training program.
 
-The project demonstrates the deployment and integration of a complete three-tier application on AWS, combining frontend development, backend APIs, relational database management, secure cloud storage and event-driven serverless automation.
+The project demonstrates the deployment and integration of a complete three-tier application on AWS, combining frontend development, backend APIs, relational database management, private cloud storage and event-driven serverless automation.
 
 The application allows users to browse electronic products, search and filter categories, manage shopping carts and complete simulated orders.
 
-Each successful order is recorded in MySQL, updates product inventory and generates a JSON receipt in Amazon S3. Successful receipt creation triggers a formatted email notification through AWS Lambda and Amazon SNS.
+Each successful order is recorded in MySQL and updates product inventory. The backend generates a JSON receipt in Amazon S3, which triggers a formatted email notification through AWS Lambda and Amazon SNS upon successful receipt creation.
 
 ### Project Highlights
 
@@ -73,11 +73,11 @@ Each successful order is recorded in MySQL, updates product inventory and genera
 
 ### CloudKart — End-to-End AWS E-Commerce Demonstration
 
-[![CloudKart Demo](screenshots/03-cloudkart-homepage.png)](demo/CloudKart_Final_Demo.mp4)
+[![CloudKart Project Demonstration](screenshots/cloudkart-homepage.png)](demo/CloudKart_AWS_Project_Demo.mp4)
 
-[![Watch Demo](https://img.shields.io/badge/▶_Watch-Project_Demonstration-FF0000?style=for-the-badge)](demo/CloudKart_Final_Demo.mp4)
+[![Watch Project Demo](https://img.shields.io/badge/Watch-Project_Demonstration-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](demo/CloudKart_AWS_Project_Demo.mp4)
 
-**MP4 | 28 Seconds | Full HD Screen Recording**
+**MP4 | 28 Seconds | High-Resolution Screen Recording**
 
 The demonstration showcases the CloudKart shopping experience, product selection, cart management, simulated checkout and automated order confirmation email.
 
@@ -91,79 +91,82 @@ The demonstration showcases the CloudKart shopping experience, product selection
 
 ## 📸 Project Screenshots
 
+### CloudKart Application
+
 <div align="center">
+
+<img src="screenshots/cloudkart-homepage.png" width="95%" alt="CloudKart Homepage">
+
+**CloudKart — Responsive Electronics Shopping Platform**
+
+</div>
+
+<br>
 
 <table>
 <tr>
 <td width="50%" align="center">
-<b>01. AWS EC2 Infrastructure</b>
+<b>Shopping Cart</b>
 <br><br>
-<img src="screenshots/01-ec2-instances.png" width="100%" alt="AWS EC2 Infrastructure">
+<img src="screenshots/shopping-cart.png" width="100%" alt="Shopping Cart">
 <br>
-<sub>Three dedicated EC2 instances</sub>
+<sub>Product quantities and calculated order totals</sub>
 </td>
 <td width="50%" align="center">
-<b>02. Three-Tier Application</b>
+<b>Order Confirmation</b>
 <br><br>
-<img src="screenshots/02-three-tier-application.png" width="100%" alt="Three Tier Application">
-<br>
-<sub>React and Node.js integration</sub>
-</td>
-</tr>
-
-<tr>
-<td width="50%" align="center">
-<b>03. CloudKart Homepage</b>
-<br><br>
-<img src="screenshots/03-cloudkart-homepage.png" width="100%" alt="CloudKart Homepage">
-<br>
-<sub>Responsive electronics shopping platform</sub>
-</td>
-<td width="50%" align="center">
-<b>04. Shopping Cart</b>
-<br><br>
-<img src="screenshots/04-shopping-cart.png" width="100%" alt="Shopping Cart">
-<br>
-<sub>Product quantities and calculated totals</sub>
-</td>
-</tr>
-
-<tr>
-<td width="50%" align="center">
-<b>05. Order Confirmation</b>
-<br><br>
-<img src="screenshots/05-order-confirmation.png" width="100%" alt="Order Confirmation">
+<img src="screenshots/order-confirmation.png" width="100%" alt="Order Confirmation">
 <br>
 <sub>Successful simulated checkout</sub>
-</td>
-<td width="50%" align="center">
-<b>06. MySQL Order Records</b>
-<br><br>
-<img src="screenshots/06-mysql-order-records.png" width="100%" alt="MySQL Order Records">
-<br>
-<sub>Relational database persistence</sub>
-</td>
-</tr>
-
-<tr>
-<td width="50%" align="center">
-<b>07. Amazon S3 Order Receipt</b>
-<br><br>
-<img src="screenshots/07-s3-order-receipt.png" width="100%" alt="Amazon S3 Order Receipt">
-<br>
-<sub>Automatically generated JSON receipt</sub>
-</td>
-<td width="50%" align="center">
-<b>08. Automated Order Email</b>
-<br><br>
-<img src="screenshots/08-automated-email.png" width="100%" alt="Automated Order Email">
-<br>
-<sub>AWS Lambda and SNS notification</sub>
 </td>
 </tr>
 </table>
 
-[View All Screenshots](screenshots/)
+### AWS Infrastructure and Deployment
+
+<table>
+<tr>
+<td width="50%" align="center">
+<b>Amazon EC2 Infrastructure</b>
+<br><br>
+<img src="screenshots/ec2-running-instances.png" width="100%" alt="Running EC2 Instances">
+<br>
+<sub>Three dedicated EC2 instances</sub>
+</td>
+<td width="50%" align="center">
+<b>Three-Tier Application</b>
+<br><br>
+<img src="screenshots/Three-tier-application.png" width="100%" alt="Three Tier Application">
+<br>
+<sub>React and Node.js application integration</sub>
+</td>
+</tr>
+</table>
+
+### Cloud Storage and Serverless Automation
+
+<table>
+<tr>
+<td width="50%" align="center">
+<b>Amazon S3 Order Receipt</b>
+<br><br>
+<img src="screenshots/s3-order-receipt.png" width="100%" alt="Amazon S3 Order Receipt">
+<br>
+<sub>Automatically generated JSON order receipt</sub>
+</td>
+<td width="50%" align="center">
+<b>Automated Order Confirmation Email</b>
+<br><br>
+<img src="screenshots/automated-email.png" width="100%" alt="Automated Order Confirmation Email">
+<br>
+<sub>AWS Lambda and Amazon SNS automation</sub>
+</td>
+</tr>
+</table>
+
+<div align="center">
+
+[View All Project Screenshots](screenshots/)
 
 </div>
 
@@ -692,11 +695,25 @@ Receipts also include an order timestamp in the deployed application.
 
 The S3 bucket remains private. Product images are retrieved through the backend rather than exposing the bucket publicly.
 
+[View S3 Order Receipt Screenshot](screenshots/s3-order-receipt.png)
+
 ---
 
 ## 📧 Automated Email Notifications
 
 AWS Lambda retrieves the generated order receipt and converts the JSON data into a structured, readable order confirmation.
+
+### Lambda Responsibilities
+
+- Receive S3 event information through SNS.
+- Filter events belonging to the `orders/` prefix.
+- Retrieve the corresponding JSON order receipt.
+- Extract order details and product information.
+- Format the order confirmation message.
+- Publish the formatted notification to the dedicated SNS topic.
+- Record execution information in CloudWatch.
+
+### Example Order Confirmation Email
 
 ```text
 ========================================
@@ -746,16 +763,7 @@ Educational project - No real payment.
 
 The notification is automatically delivered to the confirmed SNS email subscription.
 
-### Lambda Responsibilities
-
-- Receive S3 event information through SNS.
-- Filter events belonging to the `orders/` directory.
-- Retrieve the corresponding JSON order receipt.
-- Extract order details and product information.
-- Format the order confirmation message.
-- Publish the formatted notification to the dedicated SNS topic.
-- Record execution information in CloudWatch.
-
+[View Automated Email Screenshot](screenshots/automated-email.png) •
 [View Lambda Source Code](lambda/lambda_function.py)
 
 ---
@@ -844,17 +852,17 @@ CloudKart-AWS-Ecommerce/
 │   └── .env.example
 │
 ├── screenshots/
-│   ├── 01-ec2-instances.png
-│   ├── 02-three-tier-application.png
-│   ├── 03-cloudkart-homepage.png
-│   ├── 04-shopping-cart.png
-│   ├── 05-order-confirmation.png
-│   ├── 06-mysql-order-records.png
-│   ├── 07-s3-order-receipt.png
-│   └── 08-automated-email.png
+│   ├── .gitkeep
+│   ├── Three-tier-application.png
+│   ├── automated-email.png
+│   ├── cloudkart-homepage.png
+│   ├── ec2-running-instances.png
+│   ├── order-confirmation.png
+│   ├── s3-order-receipt.png
+│   └── shopping-cart.png
 │
 ├── demo/
-│   └── CloudKart_Final_Demo.mp4
+│   └── CloudKart_AWS_Project_Demo.mp4
 │
 ├── .gitignore
 └── README.md
@@ -952,17 +960,21 @@ Configure the MySQL authentication requirements. For the trusted RSA public-key 
 
 Do not copy the MySQL server's private key.
 
-Start the application:
+Start the application for testing:
 
 ```bash
 node server.js
 ```
 
+After testing, stop the manually running application using `Ctrl+C` before configuring the persistent service.
+
 For persistent deployment, configure the backend using the provided systemd service template:
 
 [CloudKart Backend Service](aws-config/systemd/cloudkart-backend.service)
 
-Adjust the service paths to match your installation before enabling it.
+Adjust the service paths to match your installation and copy the configured service file to `/etc/systemd/system/`.
+
+Then run:
 
 ```bash
 sudo systemctl daemon-reload
@@ -996,7 +1008,7 @@ Configure Nginx using the provided template:
 
 Replace the backend private IP and authorized checkout IP placeholders with your own configuration values.
 
-Validate and reload Nginx:
+Install and enable the configured Nginx site before validating the configuration.
 
 ```bash
 sudo nginx -t
@@ -1026,6 +1038,7 @@ sudo systemctl reload nginx
 
 - Create the Lambda execution role.
 - Attach the required S3 read and SNS publish permissions.
+- Attach the basic Lambda execution permissions for CloudWatch logging.
 - Deploy the Python Lambda function.
 - Configure the following environment variables:
 
